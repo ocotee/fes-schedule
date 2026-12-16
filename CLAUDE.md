@@ -16,7 +16,6 @@
 - `src/events.json`: 데이터 원본 (`meta`, `cats`, `events`). `EventSchedule.vue` 가 직접 import, `config.js` 는 카드·캘린더의 카테고리용
 - `public/index.html`: 저장된 테마를 첫 화면 전에 적용하는 스크립트
 - `scripts/check-events.js`: `events.json` 형식 검사, `--fix` 로 id 부여·예매 일정 정렬·저장 형식 정리
-- `.github/workflows/deploy.yml`: master 푸시 → 검사·빌드 → `gh-pages` 자동 배포 (PR 에서는 검사·빌드만)
 
 로그인·관리자 화면(Supabase) 코드는 12.17 에 지웠다. 사용자가 로그인 기능을 원하지 않으므로 다시 넣지 않는다.
 
@@ -29,14 +28,17 @@ npm run check        # events.json 형식 검사만
 npm run check:fix    # id 없는 행사에 id 부여, 예매 일정 정렬, 저장 형식 정리 후 검사
 ```
 
-배포는 자동이다. `master` 에 `src/`, `public/`, `scripts/`, 설정 파일 변경을 푸시하면 GitHub Actions(「검사·배포」)가 검사 → 빌드 → `gh-pages` 푸시까지 한다. 검사에 실패하면 배포하지 않는다.
+배포는 수동이다 (12.17 사용자가 GitHub Actions 자동 배포를 지우기로 함. 다시 넣지 않는다). `npm run build` 가 데이터 검사를 먼저 돌리므로 검사에 실패하면 빌드도 멈춘다.
 
 ```bash
-gh run list --workflow deploy.yml --limit 3          # 실행 결과
+npm run build
+cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -q -m "Deploy" \
+  && git push -q -f https://github.com/ocotee/fes-schedule.git gh-pages; rm -rf .git; cd ..
 gh api repos/ocotee/fes-schedule/pages/builds/latest --jq .status   # built 가 될 때까지
 curl -s https://ocotee.github.io/fes-schedule/ | grep -o 'app\.[a-f0-9]*\.js'   # 로컬 dist/index.html 과 같으면 반영됨
-gh workflow run deploy.yml                           # 수동으로 다시 배포
 ```
+
+소스 커밋·푸시와 배포는 별개다. 화면이나 데이터가 바뀌면 둘 다 한다.
 
 ## 데이터 규칙 (`src/events.json`)
 
