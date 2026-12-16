@@ -23,7 +23,21 @@
     </div>
 
     <div class="controls">
-      <div class="fields">
+      <div class="views" role="tablist" aria-label="보기 방식">
+        <button
+          v-for="v in VIEWS"
+          :key="v.id"
+          type="button"
+          role="tab"
+          class="view-btn"
+          :aria-selected="state.view === v.id"
+          @click="state.view = v.id"
+        >
+          {{ v.label }}
+        </button>
+      </div>
+
+      <div class="fields" :class="{ single: state.view === 'cal' }">
         <input
           v-model="state.q"
           class="search"
@@ -32,7 +46,12 @@
           aria-label="행사 검색"
           autocomplete="off"
         />
-        <select v-model="state.month" class="select" aria-label="기간">
+        <select
+          v-if="state.view === 'list'"
+          v-model="state.month"
+          class="select"
+          aria-label="기간"
+        >
           <option value="all">전체 기간</option>
           <option v-for="m in monthOptions" :key="m.value" :value="m.value">
             {{ m.label }}
@@ -59,12 +78,26 @@
         </button>
       </div>
 
-      <label class="toggle">
+      <label v-if="state.view === 'list'" class="toggle">
         <input v-model="state.hidePast" type="checkbox" />
         지난 행사 숨기기
       </label>
     </div>
 
+    <!-- 캘린더 보기 -->
+    <template v-if="state.view === 'cal'">
+      <CalendarView :events="calEvents" />
+      <button
+        v-if="undatedCount"
+        type="button"
+        class="undated-link"
+        @click="showUndated"
+      >
+        날짜 미정 행사 {{ undatedCount }}개는 목록에서 보기 →
+      </button>
+    </template>
+
+    <template v-else>
     <div v-if="isEmpty" class="empty">조건에 맞는 행사가 없습니다.</div>
 
     <!-- 확정 일정: 월별 -->
@@ -87,6 +120,7 @@
       </p>
       <EventCard v-for="(ev, i) in undatedList" :key="'u' + i" :ev="ev" />
     </section>
+    </template>
 
     <footer>
       <ul>
@@ -98,9 +132,10 @@
 
 <script setup>
 // 일정 화면 전체: 검색·필터 상태를 들고, 걸러낸 행사를 월별로 묶어 카드로 보여 준다.
-import { computed, reactive } from "vue";
+import { computed, reactive, watch } from "vue";
 import data from "@/events.json";
 import EventCard from "@/components/EventCard.vue";
+import CalendarView from "@/components/CalendarView.vue";
 import { utc, parts, wd, daysUntil, isPast } from "@/dateUtil";
 
 const { cats: CATS, events: EVENTS, meta: META } = data;
@@ -109,8 +144,38 @@ const FILTERS = [{ id: "all", label: "전체" }, ...CATS];
 const dated = EVENTS.filter((e) => !e.undated);
 const undated = EVENTS.filter((e) => e.undated);
 
+// 보기 방식: 마지막으로 고른 것을 기억한다
+const VIEWS = [
+  { id: "list", label: "목록" },
+  { id: "cal", label: "캘린더" },
+];
+const savedView = (() => {
+  try {
+    return localStorage.getItem("fes-view") === "cal" ? "cal" : "list";
+  } catch {
+    return "list";
+  }
+})();
+
 // 사용자가 조작하는 값
-const state = reactive({ q: "", cat: "all", month: "all", hidePast: true });
+const state = reactive({
+  q: "",
+  cat: "all",
+  month: "all",
+  hidePast: true,
+  view: savedView,
+});
+
+watch(
+  () => state.view,
+  (v) => {
+    try {
+      localStorage.setItem("fes-view", v);
+    } catch {
+      /* 저장할 수 없는 환경이면 무시 */
+    }
+  },
+);
 
 // 월 선택 목록: 확정 일정이 있는 달만
 const monthOptions = [...new Set(dated.map((e) => e.start.slice(0, 7)))]
@@ -173,6 +238,14 @@ const undatedList = computed(() => {
     .filter(matches)
     .sort((a, b) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0));
 });
+
+// 캘린더: 지난 행사도 달력에는 그대로 보여 준다 (검색·카테고리 조건만 적용)
+const calEvents = computed(() => dated.filter(matches));
+const undatedCount = computed(() => undated.filter(matches).length);
+const showUndated = () => {
+  state.view = "list";
+  state.month = "undated";
+};
 
 const isEmpty = computed(
   () => !groups.value.length && !undatedList.value.length,
@@ -314,6 +387,48 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  gap: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.view-btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 38px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.view-btn[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.view-btn:focus-visible,
+.undated-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.fields.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.undated-link {
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
 }
 .search:focus-visible,
 .select:focus-visible,
