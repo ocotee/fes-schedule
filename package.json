@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
+    "check": "node scripts/check-events.js",
+    "check:fix": "node scripts/check-events.js --fix",
+    "prebuild": "node scripts/check-events.js",
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1",
     "core-js": "^3.8.3",
     "vue": "^3.2.13"
   },

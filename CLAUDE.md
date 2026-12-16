@@ -15,37 +15,40 @@
 - `src/dateUtil.js`: 한국 시간 기준 날짜 계산. 날짜는 항상 `'YYYY-MM-DD'` 문자열로 다룬다
 - `src/events.json`: 데이터 원본 (`meta`, `cats`, `events`). `EventSchedule.vue` 가 직접 import, `config.js` 는 카드·캘린더의 카테고리용
 - `public/index.html`: 저장된 테마를 첫 화면 전에 적용하는 스크립트
+- `scripts/check-events.js`: `events.json` 형식 검사, `--fix` 로 id 부여·예매 일정 정렬·저장 형식 정리
+- `.github/workflows/deploy.yml`: master 푸시 → 검사·빌드 → `gh-pages` 자동 배포 (PR 에서는 검사·빌드만)
 
-미사용(화면에 연결 안 됨): `src/supabase.js`, `api.js`, `auth.js`, `components/AdminPanel.vue`, `EventForm.vue`, `LoginDialog.vue`, `ModalShell.vue`, `src/EventSchedule.vue`(옛 버전). `.env.local` 이 없어서 Supabase 는 연결되어 있지 않다. 사용자가 로그인 기능을 원하지 않으므로 이쪽을 살리지 않는다.
+로그인·관리자 화면(Supabase) 코드는 12.17 에 지웠다. 사용자가 로그인 기능을 원하지 않으므로 다시 넣지 않는다.
 
 ## 명령
 
 ```bash
 npm run serve        # 개발 서버 (미리보기는 .claude/launch.json 의 "fes-schedule")
-npm run build        # dist/ 생성. 빌드 중 eslint 도 돈다
+npm run build        # dist/ 생성. 먼저 데이터 검사(prebuild), 빌드 중 eslint 도 돈다
+npm run check        # events.json 형식 검사만
+npm run check:fix    # id 없는 행사에 id 부여, 예매 일정 정렬, 저장 형식 정리 후 검사
 ```
 
-배포 (아직 자동 배포 없음, 수동):
+배포는 자동이다. `master` 에 `src/`, `public/`, `scripts/`, 설정 파일 변경을 푸시하면 GitHub Actions(「검사·배포」)가 검사 → 빌드 → `gh-pages` 푸시까지 한다. 검사에 실패하면 배포하지 않는다.
 
 ```bash
-npm run build
-cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -q -m "Deploy" \
-  && git push -q -f https://github.com/ocotee/fes-schedule.git gh-pages; rm -rf .git; cd ..
+gh run list --workflow deploy.yml --limit 3          # 실행 결과
 gh api repos/ocotee/fes-schedule/pages/builds/latest --jq .status   # built 가 될 때까지
-curl -s https://ocotee.github.io/fes-schedule/ | grep -o 'app\.[a-f0-9]*\.js'   # dist/index.html 과 같으면 반영됨
+curl -s https://ocotee.github.io/fes-schedule/ | grep -o 'app\.[a-f0-9]*\.js'   # 로컬 dist/index.html 과 같으면 반영됨
+gh workflow run deploy.yml                           # 수동으로 다시 배포
 ```
-
-소스 커밋·푸시와 배포는 별개다. 화면이나 데이터가 바뀌면 둘 다 한다.
 
 ## 데이터 규칙 (`src/events.json`)
 
-- 새 행사에는 고유 `"id"` 를 반드시 붙인다 (7자 영숫자). 공유 링크가 이 id 를 쓰므로 한 번 붙인 id 는 날짜·제목이 바뀌어도 바꾸지 않는다.
+- 새 행사에는 고유 `"id"` 를 반드시 붙인다 (소문자·숫자 7자, `npm run check:fix` 가 붙여 준다). 공유 링크가 이 id 를 쓰므로 한 번 붙인 id 는 날짜·제목이 바뀌어도 바꾸지 않는다.
 - 데이터를 고치면 `meta.asOf` 를 그날 날짜(`YYYY.MM.DD`)로 바꾼다.
 - 확정 행사는 `start`/`end`, 날짜 미정 행사는 `undated: true` + `sort`/`stamp`/`when`.
 - 예매 일정은 `alerts: [{ kind: "예매"|"마감"|"할인", date, time?, text }]`, 날짜순으로.
+- 공식 출처와 대조했으면 `source`(https 주소)와 `checkedAt`(`YYYY-MM-DD`)을 적는다. 화면에는 아직 안 나온다.
+- 검사기가 모르는 항목 이름은 오류로 막는다. 새 항목이 필요하면 `scripts/check-events.js` 의 `EVENT_KEYS` 에도 추가한다.
 - 공식 출처로 확인된 정보만 넣는다. 나무위키·블로그만 근거인 정보는 넣지 말고 사용자에게 "확인 필요"로 알린다.
 - 개인 메모는 `events.json` 에 넣지 않는다 (사이트에 그대로 공개된다). 루트의 `memos.local.json`(git 무시)에 둔다.
-- 고친 뒤 `node -e "require('./src/events.json')"` 로 JSON 이 깨지지 않았는지 확인한다.
+- 고친 뒤 `npm run check` 로 검사한다.
 
 ## 화면 규칙
 
