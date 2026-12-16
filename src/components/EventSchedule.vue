@@ -122,6 +122,17 @@
     </section>
     </template>
 
+    <!-- 긴 목록을 내려간 뒤 검색·필터로 바로 돌아가는 버튼 -->
+    <button
+      v-show="showTop"
+      type="button"
+      class="to-top"
+      aria-label="맨 위로"
+      @click="scrollTop"
+    >
+      ↑
+    </button>
+
     <footer>
       <ul>
         <li v-for="n in META.notices" :key="n">{{ n }}</li>
@@ -132,7 +143,7 @@
 
 <script setup>
 // 일정 화면 전체: 검색·필터 상태를 들고, 걸러낸 행사를 월별로 묶어 카드로 보여 준다.
-import { computed, reactive, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import data from "@/events.json";
 import EventCard from "@/components/EventCard.vue";
 import CalendarView from "@/components/CalendarView.vue";
@@ -238,6 +249,18 @@ const undatedList = computed(() => {
     .filter(matches)
     .sort((a, b) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0));
 });
+
+// "맨 위로" 버튼: 한 화면 넘게 내려가면 보인다
+const showTop = ref(false);
+const onScroll = () => {
+  showTop.value = window.scrollY > window.innerHeight;
+};
+const scrollTop = () => {
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+};
+onMounted(() => window.addEventListener("scroll", onScroll, { passive: true }));
+onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
 
 // 캘린더: 지난 행사도 달력에는 그대로 보여 준다 (검색·카테고리 조건만 적용)
 const calEvents = computed(() => dated.filter(matches));
@@ -382,7 +405,9 @@ h1 {
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
+  min-height: 44px;
   font: inherit;
+  font-size: 16px; /* 16px 보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -397,11 +422,30 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+.to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+}
+.to-top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .view-btn {
   font: inherit;
   font-size: 14px;
   font-weight: 500;
-  min-height: 38px;
+  min-height: 42px;
   border: 0;
   border-radius: 7px;
   background: none;
@@ -446,7 +490,11 @@ h1 {
 .chip {
   font: inherit;
   font-size: 13px;
-  padding: 6px 12px;
+  min-height: 40px;
+  padding: 6px 14px;
+  white-space: nowrap;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
   border-radius: 999px;
   cursor: pointer;
   background: var(--surface);
@@ -478,11 +526,14 @@ h1 {
   color: var(--muted);
   cursor: pointer;
   align-self: flex-start;
+  min-height: 44px;
+  padding-right: 8px;
 }
 .toggle input {
   accent-color: var(--accent);
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
 }
 .month {
   display: flex;
@@ -544,6 +595,18 @@ footer ul {
 @media (max-width: 480px) {
   .fields {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* 카테고리 칩: 두 줄로 쌓지 않고 한 줄에서 옆으로 밀어 본다 */
+  .row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 2px 16px;
+    scroll-padding: 0 16px;
+  }
+  .row::-webkit-scrollbar {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

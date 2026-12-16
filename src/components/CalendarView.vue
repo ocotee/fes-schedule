@@ -1,7 +1,7 @@
 <script setup>
 // 월간 캘린더: 날짜를 누르면 그날 열리는 행사를 아래에 카드로 보여 준다.
 // 좁은 화면(휴대폰)에서는 칸에 색 점만, 넓은 화면에서는 행사 이름 막대를 그린다.
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 import EventCard from "@/components/EventCard.vue";
 import { CATS } from "@/config";
 import { parts, wd, today } from "@/dateUtil";
@@ -97,7 +97,20 @@ const pick = (cell) => {
     view.value = { y: p.y, m: p.m };
   }
   selected.value = cell.day;
+  // 휴대폰에서는 결과가 달력 아래 화면 밖에 뜨기 쉬워서, 행사가 있는 날이면 결과 쪽으로 살짝 내려 준다
+  if (cell.list.length) {
+    nextTick(() => {
+      const el = dayList.value;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top > window.innerHeight - 160) {
+        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollBy({ top: top - window.innerHeight / 3, behavior: smooth ? "smooth" : "auto" });
+      }
+    });
+  }
 };
+const dayList = ref(null);
 
 const selectedList = computed(() => eventsOn(selected.value));
 const selectedLabel = computed(() => {
@@ -177,7 +190,7 @@ const onTouchEnd = (e) => {
       </div>
     </div>
 
-    <div class="day-list">
+    <div ref="dayList" class="day-list">
       <h3>
         {{ selectedLabel }}<span class="count">{{ selectedList.length ? `행사 ${selectedList.length}개` : "" }}</span>
       </h3>
@@ -223,10 +236,11 @@ const onTouchEnd = (e) => {
   border: 1px solid var(--line);
   border-radius: 8px;
   cursor: pointer;
-  min-height: 40px;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
 }
 .nav {
-  width: 40px;
+  width: 44px;
   font-size: 22px;
   line-height: 1;
 }

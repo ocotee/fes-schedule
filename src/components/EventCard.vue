@@ -273,12 +273,18 @@ const rows = computed(() => {
   font-weight: 500;
 }
 .link {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--accent);
   font-weight: 500;
   text-decoration: none;
   align-self: flex-start;
-  border-bottom: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  margin-top: 2px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 8px;
 }
 .admin-actions {
   display: flex;
