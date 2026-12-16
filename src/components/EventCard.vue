@@ -3,10 +3,12 @@
 import { computed } from 'vue'
 import { CATS } from '../config'
 import { parts, wd, fmtDate, daysUntil, isPast } from '../dateUtil'
+import { shareEvent, copyEventLink } from '../share'
 
 const props = defineProps({
   ev: { type: Object, required: true },
   editable: { type: Boolean, default: false }, // 관리자에게만 수정·삭제 버튼을 보여 준다
+  highlight: { type: Boolean, default: false }, // 공유 링크로 들어온 행사를 잠깐 강조
 })
 const emit = defineEmits(['edit', 'remove'])
 
@@ -68,7 +70,12 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <article class="ticket" :class="{ past }" :style="{ '--cat': catVar(ev.cats[0]) }">
+  <article
+    :id="ev.id ? `e-${ev.id}` : undefined"
+    class="ticket"
+    :class="{ past, highlight }"
+    :style="{ '--cat': catVar(ev.cats[0]) }"
+  >
     <div class="stamp">
       <span class="mo">{{ stamp.top }}</span>
       <span class="day" :class="{ small: stamp.small }">{{ stamp.big }}</span>
@@ -103,9 +110,21 @@ const rows = computed(() => {
         <li v-for="n in ev.notes" :key="n">{{ n }}</li>
       </ul>
 
-      <a v-if="ev.link" class="link" :href="ev.link" target="_blank" rel="noopener noreferrer">
-        {{ ev.linkLabel || '자세히 보기' }} ↗
-      </a>
+      <div class="actions">
+        <a v-if="ev.link" class="link" :href="ev.link" target="_blank" rel="noopener noreferrer">
+          {{ ev.linkLabel || '자세히 보기' }} ↗
+        </a>
+        <template v-if="ev.id">
+          <button type="button" class="act" :aria-label="`${ev.title} 공유하기`" @click="shareEvent(ev)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+            공유
+          </button>
+          <button type="button" class="act" :aria-label="`${ev.title} 링크 복사`" @click="copyEventLink(ev)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>
+            링크
+          </button>
+        </template>
+      </div>
 
       <div v-if="editable" class="admin-actions">
         <button type="button" class="btn small" @click="emit('edit', ev)">수정</button>
@@ -285,6 +304,62 @@ const rows = computed(() => {
   margin-top: 2px;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 8px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.actions .link {
+  margin-top: 0;
+}
+.act {
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.act svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.act:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .act:hover {
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+}
+.ticket {
+  scroll-margin-top: 16px;
+}
+.ticket.highlight {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket {
+    transition: box-shadow 0.6s, border-color 0.6s;
+  }
 }
 .admin-actions {
   display: flex;

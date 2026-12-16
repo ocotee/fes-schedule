@@ -1,7 +1,29 @@
 <template>
   <div class="wrap">
     <header>
-      <h1>서브컬처 행사 일정</h1>
+      <div class="title-row">
+        <h1>서브컬처 행사 일정</h1>
+        <button
+          type="button"
+          class="theme-btn"
+          :aria-label="`화면 테마: ${THEMES[theme].label}. 눌러서 바꾸기`"
+          :title="`테마: ${THEMES[theme].label}`"
+          @click="cycleTheme"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <template v-if="theme === 'light'">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </template>
+            <path v-else-if="theme === 'dark'" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+            <template v-else>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 0 18z" class="fill" />
+            </template>
+          </svg>
+          <span class="theme-label">{{ THEMES[theme].short }}</span>
+        </button>
+      </div>
       <p class="asof">
         정리 기준 {{ META.asOf }} · 확정 {{ dated.length }}개 · 날짜 미정
         {{ undated.length }}개
@@ -105,7 +127,12 @@
       <h2>
         {{ g.label }}<span class="count">{{ g.items.length }}개</span>
       </h2>
-      <EventCard v-for="(ev, i) in g.items" :key="g.key + i" :ev="ev" />
+      <EventCard
+        v-for="(ev, i) in g.items"
+        :key="g.key + i"
+        :ev="ev"
+        :highlight="ev.id === highlightId"
+      />
     </section>
 
     <!-- 날짜 미정: 과거 기록으로 추정한 예상 시기 -->
@@ -118,9 +145,18 @@
       <p class="undated-note">
         <span v-for="n in META.undatedNotices" :key="n">※ {{ n }}</span>
       </p>
-      <EventCard v-for="(ev, i) in undatedList" :key="'u' + i" :ev="ev" />
+      <EventCard
+        v-for="(ev, i) in undatedList"
+        :key="'u' + i"
+        :ev="ev"
+        :highlight="ev.id === highlightId"
+      />
     </section>
     </template>
+
+    <div class="toast-wrap" aria-live="polite">
+      <div v-if="toast.text" :key="toast.key" class="toast">{{ toast.text }}</div>
+    </div>
 
     <!-- 긴 목록을 내려간 뒤 검색·필터로 바로 돌아가는 버튼 -->
     <button
@@ -143,7 +179,16 @@
 
 <script setup>
 // 일정 화면 전체: 검색·필터 상태를 들고, 걸러낸 행사를 월별로 묶어 카드로 보여 준다.
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  reactive,
+  ref,
+  watch,
+} from "vue";
+import { toast, showToast, idFromHash } from "@/share";
 import data from "@/events.json";
 import EventCard from "@/components/EventCard.vue";
 import CalendarView from "@/components/CalendarView.vue";
@@ -259,8 +304,73 @@ const scrollTop = () => {
   const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
 };
-onMounted(() => window.addEventListener("scroll", onScroll, { passive: true }));
-onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
+// 공유 링크(#e-행사id)로 들어오면: 그 행사가 보이도록 조건을 풀고, 카드로 스크롤해서 잠깐 강조한다
+const highlightId = ref(null);
+let highlightTimer = null;
+const openFromHash = () => {
+  const id = idFromHash();
+  if (!id) return;
+  const ev = EVENTS.find((e) => e.id === id);
+  if (!ev) {
+    showToast("행사를 찾을 수 없어요. 일정이 바뀌었을 수 있어요.");
+    return;
+  }
+  state.view = "list";
+  state.q = "";
+  state.cat = "all";
+  state.month = ev.undated ? "undated" : "all";
+  if (isPast(ev)) state.hidePast = false;
+  highlightId.value = id;
+  nextTick(() => {
+    const el = document.getElementById(`e-${id}`);
+    if (el) el.scrollIntoView({ block: "center" });
+  });
+  clearTimeout(highlightTimer);
+  highlightTimer = setTimeout(() => (highlightId.value = null), 3000);
+};
+
+// 화면 테마: 시스템 설정 → 라이트 → 다크 순으로 바뀐다. 첫 화면 깜빡임은 index.html 에서 미리 막는다.
+const THEMES = {
+  system: { label: "시스템 설정", short: "자동" },
+  light: { label: "라이트 모드", short: "라이트" },
+  dark: { label: "다크 모드", short: "다크" },
+};
+const ORDER = ["system", "light", "dark"];
+const theme = ref(
+  (() => {
+    try {
+      const t = localStorage.getItem("fes-theme");
+      return THEMES[t] ? t : "system";
+    } catch {
+      return "system";
+    }
+  })(),
+);
+const applyTheme = (t) => {
+  if (t === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = t;
+};
+const cycleTheme = () => {
+  theme.value = ORDER[(ORDER.indexOf(theme.value) + 1) % ORDER.length];
+  applyTheme(theme.value);
+  try {
+    localStorage.setItem("fes-theme", theme.value);
+  } catch {
+    /* 저장할 수 없는 환경이면 이번 방문에만 적용 */
+  }
+  showToast(THEMES[theme.value].label);
+};
+applyTheme(theme.value);
+
+onMounted(() => {
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("hashchange", openFromHash);
+});
 
 // 캘린더: 지난 행사도 달력에는 그대로 보여 준다 (검색·카테고리 조건만 적용)
 const calEvents = computed(() => dated.filter(matches));
@@ -421,6 +531,76 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.theme-btn {
+  flex: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-btn .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.theme-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.toast-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 72px));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+}
+.toast {
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  max-width: calc(100vw - 32px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in 0.2s ease-out;
+  }
+}
+/* 투명도는 건드리지 않는다: 애니메이션이 멈춘 환경에서도 문구가 보이게 */
+@keyframes toast-in {
+  from {
+    transform: translateY(8px);
+  }
 }
 .to-top {
   position: fixed;

@@ -25,12 +25,14 @@
   ],
   "events": [
     {
+      "id": "0ftxw2y",
       "title": "코믹월드 서코 윈터",
       "cats": ["doujin", "cos"],
       "start": "2026-12-12",
       "end": "2026-12-13"
     },
     {
+      "id": "1lyjmvq",
       "title": "유니존 — UNI-ZONE",
       "cats": ["cos", "kura"],
       "start": "2026-12-12",
@@ -38,6 +40,7 @@
       "notes": ["다음 회차로 안내된 일정"]
     },
     {
+      "id": "12eo3t6",
       "title": "GT Cosplay Fes 2026",
       "cats": ["cos"],
       "start": "2026-12-19",
@@ -45,6 +48,7 @@
       "place": "용산전자랜드 신관 4층"
     },
     {
+      "id": "1y9if6y",
       "title": "ILLUSTAR EVE PARTY",
       "cats": ["kura", "cos"],
       "start": "2026-12-24",
@@ -62,6 +66,7 @@
       ]
     },
     {
+      "id": "0xs3pol",
       "title": "아로아로 카운트다운 2026→2027",
       "cats": ["kura", "anime"],
       "start": "2026-12-31",
@@ -74,6 +79,7 @@
     },
 
     {
+      "id": "1u079bp",
       "title": "코믹월드 341 일산 — 서코",
       "cats": ["doujin", "cos"],
       "start": "2027-01-09",
@@ -84,6 +90,7 @@
       "notes": ["코스프레 시설 이용 시 패키지 구성 확인"]
     },
     {
+      "id": "12wbmah",
       "title": "명일방주: 엔드필드 1주년 페스티벌",
       "cats": ["game", "cos"],
       "start": "2027-01-09",
@@ -103,6 +110,7 @@
       "notes": ["코스프레 퍼레이드·성우 토크·동인 부스 등"]
     },
     {
+      "id": "0cjov5o",
       "title": "코스아레나 — 레크리에이션",
       "cats": ["cos"],
       "start": "2027-01-16",
@@ -114,6 +122,7 @@
       ]
     },
     {
+      "id": "0nygspt",
       "title": "하울수프 27",
       "cats": ["doujin"],
       "start": "2027-01-16",
@@ -125,6 +134,7 @@
       "notes": ["수인·드래곤·크리처 중심 행사", "입장 마감 15:30"]
     },
     {
+      "id": "0aw8nsz",
       "title": "제35회 스카이코드 페스티벌",
       "cats": ["doujin"],
       "start": "2027-01-17",
@@ -134,6 +144,7 @@
       "notes": ["종합 동인·서브컬처 행사"]
     },
     {
+      "id": "1gfmhza",
       "title": "김치쿠라 × 아니사마 서울 2027",
       "cats": ["kura", "anime"],
       "start": "2027-01-23",
@@ -153,6 +164,7 @@
       "notes": ["애니송 라이브·DJ 공연 / 날짜별 출연진 상이"]
     },
     {
+      "id": "1b15cqc",
       "title": "K-일러스트레이션페어 서울 2027",
       "cats": ["doujin"],
       "start": "2027-01-28",
@@ -166,6 +178,7 @@
       ]
     },
     {
+      "id": "0e0nwvj",
       "title": "제36회 디.페스타",
       "cats": ["doujin"],
       "start": "2027-01-30",
@@ -176,6 +189,7 @@
       "notes": ["아마추어 동인 행사"]
     },
     {
+      "id": "0dg9ni0",
       "title": "제98회 코스앤코믹 — 코코페",
       "cats": ["cos"],
       "start": "2027-01-30",
@@ -188,6 +202,7 @@
       ]
     },
     {
+      "id": "0ufaj10",
       "title": "아아─, 이것이 『소설』이라는 것이다. Chapter 7",
       "cats": ["doujin"],
       "start": "2027-01-31",
@@ -198,6 +213,7 @@
     },
 
     {
+      "id": "088qfmq",
       "title": "일러스타 페스 15 — 일페",
       "cats": ["doujin", "cos"],
       "start": "2027-02-13",
@@ -211,6 +227,7 @@
       ]
     },
     {
+      "id": "0mveug6",
       "title": "코믹월드 342 수원",
       "cats": ["doujin", "cos"],
       "start": "2027-02-13",
@@ -220,6 +237,7 @@
       "notes": ["일러스타 페스 15와 일정 중복"]
     },
     {
+      "id": "1msbyvu",
       "title": "명일방주 FILM ON ORCHESTRA",
       "cats": ["game"],
       "start": "2027-02-13",
@@ -239,6 +257,7 @@
       "notes": ["ReoNa·이토키 하나 출연"]
     },
     {
+      "id": "1bfhg47",
       "title": "동방 프로젝트 오케스트라",
       "cats": ["game"],
       "start": "2027-02-13",
@@ -249,6 +268,7 @@
       "price": "B석 48,000원 / A석 76,000원 / 피트석 90,000원 / S석 96,000원 / R석 119,000원"
     },
     {
+      "id": "1353y3d",
       "title": "나의 히어로 아카데미아 in 콘서트",
       "cats": ["anime"],
       "start": "2027-02-13",
@@ -272,6 +292,7 @@
       ]
     },
     {
+      "id": "0luf5rb",
       "title": "코스아레나 — 로열",
       "cats": ["cos"],
       "start": "2027-02-21",
@@ -284,6 +305,7 @@
       "notes": ["기존 02.14에서 변경된 일정"]
     },
     {
+      "id": "0rsqtdw",
       "title": "대구일러스트코리아",
       "cats": ["doujin"],
       "start": "2027-02-26",
@@ -292,6 +314,7 @@
       "ticket": "예매처·판매 일정: 미정"
     },
     {
+      "id": "1hphwjc",
       "title": "코믹월드 343 부산 — 부코",
       "cats": ["doujin", "cos"],
       "start": "2027-02-27",
@@ -300,6 +323,7 @@
       "ticket": "코믹월드 공식 홈페이지 / 판매 일정 미정"
     },
     {
+      "id": "0fcfwqk",
       "title": "제99회 코스앤코믹 — 코코페",
       "cats": ["cos"],
       "start": "2027-02-27",
@@ -309,6 +333,7 @@
       "notes": ["할인 입장·무대 신청은 별도 공지 확인"]
     },
     {
+      "id": "0jvz830",
       "title": "퍼리조아 2027 — Skypunk Voyage",
       "cats": ["cos"],
       "start": "2027-02-27",
@@ -319,6 +344,7 @@
     },
 
     {
+      "id": "175cksq",
       "title": "파이널판타지14 팬페스티벌 2027 in 서울",
       "cats": ["game", "cos"],
       "start": "2027-03-13",
@@ -334,6 +360,7 @@
       ]
     },
     {
+      "id": "0niy29c",
       "title": "코스아레나 — 연예",
       "cats": ["cos"],
       "start": "2027-03-14",
@@ -345,6 +372,7 @@
       ]
     },
     {
+      "id": "05sau6x",
       "title": "코믹월드 344 일산 — 서코",
       "cats": ["doujin", "cos"],
       "start": "2027-03-20",
@@ -353,6 +381,7 @@
       "ticket": "코믹월드 공식 홈페이지 / 판매 일정 미정"
     },
     {
+      "id": "1azl7v2",
       "title": "승리의 여신: 니케 오케스트라 — Echoes of Eternity",
       "cats": ["game"],
       "start": "2027-03-20",
@@ -372,6 +401,7 @@
     },
 
     {
+      "id": "128p3sv",
       "title": "코스아레나 — 라이어게임",
       "cats": ["cos"],
       "start": "2027-04-10",
@@ -380,6 +410,7 @@
       "ticket": "관람 예매·무대 신청: 미정"
     },
     {
+      "id": "1b2bun7",
       "title": "수원일러스트코리아",
       "cats": ["doujin"],
       "start": "2027-04-23",
@@ -388,6 +419,7 @@
       "ticket": "예매처·판매 일정: 미정"
     },
     {
+      "id": "0anbt4e",
       "title": "제37회 디.페스타",
       "cats": ["doujin"],
       "start": "2027-04-24",
@@ -398,6 +430,7 @@
       "price": "입장료 10,000원"
     },
     {
+      "id": "07uary8",
       "title": "어나더 스테이지 9",
       "cats": ["doujin"],
       "start": "2027-04-25",
@@ -407,6 +440,7 @@
       "notes": ["버추얼 아이돌 온리전"]
     },
     {
+      "id": "1l8l0nw",
       "title": "오락관 8",
       "cats": ["doujin", "game"],
       "start": "2027-04-25",
@@ -416,6 +450,7 @@
       "notes": ["게임 장르 온리전"]
     },
     {
+      "id": "1fklyw3",
       "title": "다이스 페스타 6",
       "cats": ["doujin", "game"],
       "start": "2027-04-25",
@@ -426,6 +461,7 @@
     },
 
     {
+      "id": "0rzx95f",
       "title": "코스아레나 — 파트너",
       "cats": ["cos"],
       "start": "2027-05-15",
@@ -434,6 +470,7 @@
       "ticket": "관람 예매·무대 신청: 미정"
     },
     {
+      "id": "0v1gla8",
       "title": "일러스타 페스 16 — 일페",
       "cats": ["doujin", "cos"],
       "start": "2027-05-15",
@@ -442,6 +479,7 @@
       "ticket": "예매처·판매 일정: 미정"
     },
     {
+      "id": "138y00b",
       "title": "PlayX4 2027 — 플레이엑스포",
       "cats": ["game"],
       "start": "2027-05-20",
@@ -452,6 +490,7 @@
     },
 
     {
+      "id": "06vn3kx",
       "title": "서울일러스트코리아 상반기",
       "cats": ["doujin"],
       "start": "2027-06-04",
@@ -460,6 +499,7 @@
       "ticket": "예매처·판매 일정: 미정"
     },
     {
+      "id": "0qdxcbu",
       "title": "코스아레나 — 인외",
       "cats": ["cos"],
       "start": "2027-06-13",
@@ -469,6 +509,7 @@
     },
 
     {
+      "id": "0fgk4i2",
       "title": "K-일러스트레이션페어 부산",
       "cats": ["doujin"],
       "start": "2027-07-23",
@@ -478,6 +519,7 @@
     },
 
     {
+      "id": "0l4tsji",
       "title": "코스아레나 — 국산",
       "cats": ["cos"],
       "start": "2027-08-14",
@@ -487,6 +529,7 @@
     },
 
     {
+      "id": "0k5mfsw",
       "title": "대전일러스트코리아",
       "cats": ["doujin"],
       "start": "2027-09-03",
@@ -496,6 +539,7 @@
     },
 
     {
+      "id": "08c5fsq",
       "title": "코스아레나 — 구원",
       "cats": ["cos"],
       "start": "2027-10-09",
@@ -504,6 +548,7 @@
       "ticket": "관람 예매·무대 신청: 미정"
     },
     {
+      "id": "1rc29h9",
       "title": "부천국제애니메이션페스티벌 — BIAF 2027",
       "cats": ["anime"],
       "start": "2027-10-22",
@@ -518,6 +563,7 @@
       ]
     },
     {
+      "id": "0um1xa8",
       "title": "인천일러스트코리아",
       "cats": ["doujin"],
       "start": "2027-10-29",
@@ -527,6 +573,7 @@
     },
 
     {
+      "id": "0orrous",
       "title": "지스타 2027",
       "cats": ["game", "cos"],
       "start": "2027-11-18",
@@ -537,6 +584,7 @@
     },
 
     {
+      "id": "0zlz05a",
       "title": "FANOMENON",
       "cats": ["etc"],
       "start": "2027-12-02",
@@ -546,6 +594,7 @@
       "notes": ["개최 계획 단계", "세부 프로그램·코스프레 운영: 미정"]
     },
     {
+      "id": "1ooz46w",
       "title": "서울일러스트코리아 하반기",
       "cats": ["doujin"],
       "start": "2027-12-10",
@@ -554,6 +603,7 @@
       "ticket": "예매처·판매 일정: 미정"
     },
     {
+      "id": "141m0hp",
       "title": "코스아레나 — 약속",
       "cats": ["cos"],
       "start": "2027-12-11",
@@ -563,6 +613,7 @@
     },
 
     {
+      "id": "1wpthqf",
       "title": "코믹월드 SUMMER 2027",
       "cats": ["doujin", "cos"],
       "undated": true,
@@ -578,6 +629,7 @@
       ]
     },
     {
+      "id": "0gr57lw",
       "title": "반다이남코코리아 FUN EXPO 2027",
       "cats": ["game"],
       "undated": true,
@@ -593,6 +645,7 @@
       ]
     },
     {
+      "id": "1crlu8v",
       "title": "일러스타 페스 — 추가 여름 회차",
       "cats": ["doujin", "cos"],
       "undated": true,
@@ -609,6 +662,7 @@
       ]
     },
     {
+      "id": "1kdzden",
       "title": "CCXP KOREA 2027 — 서울팝콘 후속 행사",
       "cats": ["etc"],
       "undated": true,
@@ -624,6 +678,7 @@
       ]
     },
     {
+      "id": "05vmoto",
       "title": "부천국제만화축제 — 부만축 2027",
       "cats": ["anime", "cos"],
       "undated": true,
@@ -639,6 +694,7 @@
       ]
     },
     {
+      "id": "0ch5uca",
       "title": "일러스타 페스 — 추가 가을 회차",
       "cats": ["doujin", "cos"],
       "undated": true,
@@ -654,6 +710,7 @@
       ]
     },
     {
+      "id": "0bhokl5",
       "title": "호요랜드 2027",
       "cats": ["game"],
       "undated": true,
@@ -669,6 +726,7 @@
       ]
     },
     {
+      "id": "0l39qtz",
       "title": "AGF 2027",
       "cats": ["anime", "game"],
       "undated": true,
@@ -684,6 +742,7 @@
       ]
     },
     {
+      "id": "0jc2bgh",
       "title": "코믹월드 WINTER 2027",
       "cats": ["doujin", "cos"],
       "undated": true,
@@ -699,6 +758,7 @@
       ]
     },
     {
+      "id": "006gwjz",
       "title": "GT Cosplay Fes 2027",
       "cats": ["cos"],
       "undated": true,
@@ -713,6 +773,7 @@
       ]
     },
     {
+      "id": "13lhrfc",
       "title": "유니존 — UNI-ZONE",
       "cats": ["cos", "kura"],
       "undated": true,
@@ -729,6 +790,7 @@
       ]
     },
     {
+      "id": "1enxroy",
       "title": "김치쿠라 — 추가 회차",
       "cats": ["kura"],
       "undated": true,
@@ -740,6 +802,7 @@
       "notes": ["1월 김치쿠라 × 아니사마 외 추가 회차는 별도 발표 확인"]
     },
     {
+      "id": "0rkkpqm",
       "title": "공공쿠라",
       "cats": ["kura"],
       "undated": true,
@@ -755,6 +818,7 @@
       ]
     },
     {
+      "id": "0eyjys5",
       "title": "코스앤코믹 — 코코페 추가 회차",
       "cats": ["cos"],
       "undated": true,
@@ -771,6 +835,7 @@
       ]
     },
     {
+      "id": "135h3p5",
       "title": "스카이코드 페스티벌 — 추가 회차",
       "cats": ["doujin"],
       "undated": true,
