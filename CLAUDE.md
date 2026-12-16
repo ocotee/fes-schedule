@@ -44,7 +44,7 @@ curl -s https://ocotee.github.io/fes-schedule/ | grep -o 'app\.[a-f0-9]*\.js'   
 - 확정 행사는 `start`/`end`, 날짜 미정 행사는 `undated: true` + `sort`/`stamp`/`when`.
 - 예매 일정은 `alerts: [{ kind: "예매"|"마감"|"할인", date, time?, text }]`, 날짜순으로.
 - 공식 출처로 확인된 정보만 넣는다. 나무위키·블로그만 근거인 정보는 넣지 말고 사용자에게 "확인 필요"로 알린다.
-- `"내 메모:"` 같은 개인 메모를 새로 넣지 않는다 (사이트에 그대로 공개된다).
+- 개인 메모는 `events.json` 에 넣지 않는다 (사이트에 그대로 공개된다). 루트의 `memos.local.json`(git 무시)에 둔다.
 - 고친 뒤 `node -e "require('./src/events.json')"` 로 JSON 이 깨지지 않았는지 확인한다.
 
 ## 화면 규칙
