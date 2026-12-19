@@ -10,6 +10,9 @@ node_modules
 # 개인 메모 (공개 데이터 events.json 에 넣지 않는다)
 memos.local.json
 
+# 배포 기록 (이 PC 에만 둔다)
+/docs/DEPLOYS.md
+
 # Log files
 npm-debug.log*
 yarn-debug.log*
