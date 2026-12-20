@@ -16,13 +16,16 @@ export const parts = (s) => {
 
 export const wd = (s) => WD[new Date(utc(s)).getUTCDay()]
 
-const pad = (n) => String(n).padStart(2, '0')
+export const pad = (n) => String(n).padStart(2, '0')
 
 // '2027-01-03' -> '2027.01.03(일)'
 export const fmtDate = (s) => {
   const p = parts(s)
   return `${p.y}.${pad(p.m)}.${pad(p.d)}(${wd(s)})`
 }
+
+// '2027-01' -> '2027년 1월'
+export const fmtMonth = (k) => `${k.slice(0, 4)}년 ${Number(k.slice(5))}월`
 
 // 한국 시간 기준 오늘 날짜
 export const kstToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date())

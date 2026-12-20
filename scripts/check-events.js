@@ -2,7 +2,7 @@
 // src/events.json 형식 검사.
 //   node scripts/check-events.js         검사만 (문제가 있으면 종료 코드 1)
 //   node scripts/check-events.js --fix   id 없는 행사에 id 부여, 예매 일정 날짜순 정렬, 저장 형식 정리 후 검사
-// npm run build 전에 자동으로 돈다 (package.json 의 prebuild). 자동 배포도 이 검사를 통과해야 진행된다.
+// npm run build 전에 자동으로 돈다 (package.json 의 prebuild). 검사에 실패하면 빌드도 멈춘다.
 
 const fs = require("fs");
 const path = require("path");
@@ -49,6 +49,8 @@ function isRealDate(s) {
   return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
 }
 const typeOf = (v) => (Array.isArray(v) ? "array" : typeof v);
+// 글자가 아니거나 빈칸이면 true (숫자 등 잘못된 값에서 .trim() 오류로 멈추지 않게)
+const blank = (v) => typeof v !== "string" || !v.trim();
 const isHttps = (s) => /^https:\/\/\S+$/.test(s);
 // 같은 날 예매 일정은 시각(HH:MM 으로 시작하면)순, 시각이 없거나 글로 적힌 것은 뒤로
 const alertKey = (a) => `${a.date} ${/^\d{2}:\d{2}/.test(a.time ?? "") ? a.time : "99:99"}`;
@@ -155,7 +157,7 @@ else
     else if (ids.has(ev.id)) err(where, `id 중복: ${ev.id} (events[${ids.get(ev.id)}] 와 같음)`);
     else ids.set(ev.id, i);
 
-    if (!ev.title?.trim()) err(where, "제목이 없어요");
+    if (blank(ev.title)) err(where, "제목이 없어요");
 
     if (!Array.isArray(ev.cats) || !ev.cats.length) err(where, "카테고리가 없어요");
     else for (const c of ev.cats) if (!catIds.has(c)) err(where, `없는 카테고리: ${c}`);
@@ -165,7 +167,7 @@ else
       if (!MONTH_RE.test(ev.sort ?? "")) err(where, `sort 는 YYYY-MM 형식이어야 해요 (지금: ${ev.sort})`);
       if (!Array.isArray(ev.stamp) || ev.stamp.length !== 3 || ev.stamp.some((s) => typeof s !== "string"))
         err(where, "stamp 는 문자열 3개여야 해요 (예: [\"예상\", \"7월\", \"중순\"])");
-      if (!ev.when?.trim()) err(where, "when (시기 설명) 이 없어요");
+      if (blank(ev.when)) err(where, "when (시기 설명) 이 없어요");
     } else {
       if (!isRealDate(ev.start ?? "")) err(where, `start 가 올바른 날짜(YYYY-MM-DD)가 아니에요: ${ev.start}`);
       if (!isRealDate(ev.end ?? "")) err(where, `end 가 올바른 날짜(YYYY-MM-DD)가 아니에요: ${ev.end}`);
@@ -173,7 +175,7 @@ else
       for (const k of ["sort", "stamp", "when"]) if (k in ev) err(where, `확정 행사에는 ${k} 를 넣지 않아요`);
     }
 
-    if (ev.time !== undefined && !ev.time.trim()) err(where, "time 이 비었어요");
+    if (ev.time !== undefined && blank(ev.time)) err(where, "time 은 비어 있지 않은 글자여야 해요");
     if (ev.link !== undefined && !isHttps(ev.link)) err(where, `link 는 https 주소여야 해요: ${ev.link}`);
     if (ev.linkLabel !== undefined && ev.link === undefined) err(where, "linkLabel 만 있고 link 가 없어요");
     if (ev.source !== undefined && !isHttps(ev.source)) err(where, `source 는 https 주소여야 해요: ${ev.source}`);
@@ -186,8 +188,8 @@ else
         for (const k of Object.keys(a)) if (!ALERT_KEYS.includes(k)) err(w, `모르는 항목 "${k}"`);
         if (!ALERT_KINDS.includes(a.kind)) err(w, `kind 는 ${ALERT_KINDS.join("·")} 중 하나여야 해요: ${a.kind}`);
         if (!isRealDate(a.date ?? "")) err(w, `date 가 올바른 날짜가 아니에요: ${a.date}`);
-        if (a.time !== undefined && !a.time.trim()) err(w, "time 이 비었어요");
-        if (!a.text?.trim()) err(w, "text 가 없어요");
+        if (a.time !== undefined && blank(a.time)) err(w, "time 은 비어 있지 않은 글자여야 해요");
+        if (blank(a.text)) err(w, "text 가 없어요");
       });
       for (let j = 1; j < ev.alerts.length; j++)
         if (alertKey(ev.alerts[j - 1]) > alertKey(ev.alerts[j])) {

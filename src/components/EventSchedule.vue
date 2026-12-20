@@ -192,7 +192,7 @@ import { toast, showToast, idFromHash } from "@/share";
 import data from "@/events.json";
 import EventCard from "@/components/EventCard.vue";
 import CalendarView from "@/components/CalendarView.vue";
-import { utc, parts, wd, daysUntil, isPast } from "@/dateUtil";
+import { utc, parts, wd, daysUntil, isPast, fmtMonth } from "@/dateUtil";
 
 const { cats: CATS, events: EVENTS, meta: META } = data;
 const FILTERS = [{ id: "all", label: "전체" }, ...CATS];
@@ -236,10 +236,7 @@ watch(
 // 월 선택 목록: 확정 일정이 있는 달만
 const monthOptions = [...new Set(dated.map((e) => e.start.slice(0, 7)))]
   .sort()
-  .map((k) => ({
-    value: k,
-    label: `${k.slice(0, 4)}년 ${Number(k.slice(5))}월`,
-  }));
+  .map((k) => ({ value: k, label: fmtMonth(k) }));
 
 // 맨 위 "다음 행사"
 const nextEvent = computed(
@@ -286,7 +283,7 @@ const groups = computed(() => {
   }
   return [...map].map(([key, list]) => ({
     key,
-    label: `${key.slice(0, 4)}년 ${Number(key.slice(5))}월`,
+    label: fmtMonth(key),
     items: list,
   }));
 });
@@ -390,8 +387,6 @@ const isEmpty = computed(
 </script>
 
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap");
-
 /* 전역: 색 토큰과 라이트/다크 테마. 카드 안에서도 var(--ink) 처럼 이름만 쓰면 테마를 따라간다. */
 :root {
   --bg: #f2f4f8;

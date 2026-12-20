@@ -1,24 +1,5 @@
 # fes-schedule
 
-## Project setup
-```
-npm install
-```
+서브컬처 행사 일정 사이트: https://ocotee.github.io/fes-schedule/
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
-
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+명령·데이터 규칙·배포 방법은 `CLAUDE.md` 를 참고하세요.

@@ -1,19 +1,15 @@
 <script setup>
 // 행사 한 건을 티켓 모양 카드로 그린다.
 import { computed } from 'vue'
-import { CATS } from '../config'
+import { catById, catVar } from '../config'
 import { parts, wd, fmtDate, daysUntil, isPast } from '../dateUtil'
 import { shareEvent, copyEventLink } from '../share'
 
 const props = defineProps({
   ev: { type: Object, required: true },
-  editable: { type: Boolean, default: false }, // 관리자에게만 수정·삭제 버튼을 보여 준다
   highlight: { type: Boolean, default: false }, // 공유 링크로 들어온 행사를 잠깐 강조
 })
-const emit = defineEmits(['edit', 'remove'])
 
-const catById = (id) => CATS.find((c) => c.id === id)
-const catVar = (id) => `var(${catById(id).varName})`
 
 const past = computed(() => isPast(props.ev))
 
@@ -124,11 +120,6 @@ const rows = computed(() => {
             링크
           </button>
         </template>
-      </div>
-
-      <div v-if="editable" class="admin-actions">
-        <button type="button" class="btn small" @click="emit('edit', ev)">수정</button>
-        <button type="button" class="btn small danger" @click="emit('remove', ev)">삭제</button>
       </div>
     </div>
   </article>
@@ -360,12 +351,6 @@ const rows = computed(() => {
   .ticket {
     transition: box-shadow 0.6s, border-color 0.6s;
   }
-}
-.admin-actions {
-  display: flex;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--line);
 }
 .link:focus-visible {
   outline: 2px solid var(--accent);

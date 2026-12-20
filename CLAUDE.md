@@ -8,7 +8,7 @@
 
 ## 구조 (실제 화면에 쓰이는 것)
 
-- `src/App.vue` → `src/components/EventSchedule.vue`: 화면 루트. 검색·카테고리·기간 필터, 목록/캘린더 전환, 공유 링크(`#e-<id>`) 진입, 테마 토글, 토스트, 맨 위로 버튼
+- `src/main.js` → `src/components/EventSchedule.vue`: 화면 루트. 검색·카테고리·기간 필터, 목록/캘린더 전환, 공유 링크(`#e-<id>`) 진입, 테마 토글, 토스트, 맨 위로 버튼
 - `src/components/CalendarView.vue`: 월간 캘린더 (휴대폰은 색 점, 640px 이상은 이름 막대, 좌우 스와이프)
 - `src/components/EventCard.vue`: 행사 카드 (「공유」「링크」 버튼 포함)
 - `src/share.js`: 공유·링크 복사·행사별 링크·토스트

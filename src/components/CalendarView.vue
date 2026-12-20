@@ -3,8 +3,8 @@
 // 좁은 화면(휴대폰)에서는 칸에 색 점만, 넓은 화면에서는 행사 이름 막대를 그린다.
 import { computed, nextTick, ref } from "vue";
 import EventCard from "@/components/EventCard.vue";
-import { CATS } from "@/config";
-import { parts, wd, today } from "@/dateUtil";
+import { catVar } from "@/config";
+import { parts, wd, today, pad, fmtMonth } from "@/dateUtil";
 
 const props = defineProps({
   events: { type: Array, required: true }, // 날짜가 확정된 행사만 (검색·카테고리 조건 적용 후)
@@ -13,16 +13,14 @@ const props = defineProps({
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 const MAX_IN_CELL = 3;
 
-const pad = (n) => String(n).padStart(2, "0");
 const ymd = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
-const catVar = (id) => `var(${(CATS.find((c) => c.id === id) || CATS[CATS.length - 1]).varName})`;
 
 // 보고 있는 달 { y, m } 과 고른 날짜 'YYYY-MM-DD'
 const view = ref({ y: parts(today).y, m: parts(today).m });
 const selected = ref(today);
 
 const monthKey = computed(() => `${view.value.y}-${pad(view.value.m)}`);
-const monthLabel = computed(() => `${view.value.y}년 ${view.value.m}월`);
+const monthLabel = computed(() => fmtMonth(monthKey.value));
 
 // 하루에 걸쳐 있는 행사들 (여러 날 행사는 기간 안의 모든 날에 들어간다)
 const sorted = computed(() =>
