@@ -268,7 +268,11 @@ const groups = computed(() => {
   const items = dated
     .filter((ev) => {
       if (state.hidePast && isPast(ev)) return false;
-      if (state.month !== "all" && ev.start.slice(0, 7) !== state.month)
+      // 달을 넘기는 행사(12.31~1.1 등)는 걸친 달 모두에 보인다 (캘린더 개수와 같은 기준)
+      if (
+        state.month !== "all" &&
+        !(ev.start.slice(0, 7) <= state.month && state.month <= ev.end.slice(0, 7))
+      )
         return false;
       return matches(ev);
     })
@@ -276,7 +280,7 @@ const groups = computed(() => {
 
   const map = new Map();
   for (const ev of items) {
-    const key = ev.start.slice(0, 7);
+    const key = state.month === "all" ? ev.start.slice(0, 7) : state.month;
     if (!map.has(key)) map.set(key, []);
     map.get(key).push(ev);
   }

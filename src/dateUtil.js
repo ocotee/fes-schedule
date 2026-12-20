@@ -25,7 +25,8 @@ export const fmtDate = (s) => {
 }
 
 // 한국 시간 기준 오늘 날짜
-export const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date())
+export const kstToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date())
+export const today = kstToday()
 
 // 오늘부터 해당 날짜까지 남은 일수 (지났으면 음수)
 export const daysUntil = (s) => Math.round((utc(s) - utc(today)) / DAY)
