@@ -33,7 +33,7 @@ const dateText = (ev) => {
 }
 
 export const shareText = (ev) =>
-  [ev.title, `📅 ${dateText(ev)}`, ev.place && !ev.place.includes('미정') ? `📍 ${ev.place}` : '']
+  [ev.title, `📅 ${ev.estimate ? '(예상) ' : ''}${dateText(ev)}`, ev.place && !ev.place.includes('미정') ? `📍 ${ev.place}` : '']
     .filter(Boolean)
     .join('\n')
 

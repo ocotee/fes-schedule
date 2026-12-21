@@ -25,7 +25,7 @@
         </button>
       </div>
       <p class="asof">
-        정리 기준 {{ META.asOf }} · 확정 {{ dated.length }}개 · 날짜 미정
+        정리 기준 {{ META.asOf }} · 확정 {{ dated.length - estimatedCount }}개 · 날짜 예상 {{ estimatedCount }}개 · 날짜 미정
         {{ undated.length }}개
       </p>
     </header>
@@ -108,7 +108,7 @@
 
     <!-- 캘린더 보기 -->
     <template v-if="state.view === 'cal'">
-      <CalendarView :events="calEvents" />
+      <CalendarView :events="calEvents" :initial-month="calendarMonth" @month="state.month = $event" />
       <button
         v-if="undatedCount"
         type="button"
@@ -122,7 +122,7 @@
     <template v-else>
     <div v-if="isEmpty" class="empty">조건에 맞는 행사가 없습니다.</div>
 
-    <!-- 확정 일정: 월별 -->
+    <!-- 날짜가 있는 일정: 월별 -->
     <section v-for="g in groups" :key="g.key" class="month">
       <h2>
         {{ g.label }}<span class="count">{{ g.items.length }}개</span>
@@ -192,12 +192,13 @@ import { toast, showToast, idFromHash } from "@/share";
 import data from "@/events.json";
 import EventCard from "@/components/EventCard.vue";
 import CalendarView from "@/components/CalendarView.vue";
-import { utc, parts, wd, daysUntil, isPast, fmtMonth } from "@/dateUtil";
+import { utc, parts, wd, daysUntil, isPast, fmtMonth, today } from "@/dateUtil";
 
 const { cats: CATS, events: EVENTS, meta: META } = data;
 const FILTERS = [{ id: "all", label: "전체" }, ...CATS];
 
 const dated = EVENTS.filter((e) => !e.undated);
+const estimatedCount = dated.filter((e) => e.estimate).length;
 const undated = EVENTS.filter((e) => e.undated);
 
 // 보기 방식: 마지막으로 고른 것을 기억한다
@@ -233,33 +234,35 @@ watch(
   },
 );
 
-// 월 선택 목록: 확정 일정이 있는 달만
-const monthOptions = [...new Set(dated.map((e) => e.start.slice(0, 7)))]
-  .sort()
-  .map((k) => ({ value: k, label: fmtMonth(k) }));
+const months = new Set(dated.flatMap((e) => [e.start.slice(0, 7), e.end.slice(0, 7)]));
+const hasMonth = computed(() => !["all", "undated"].includes(state.month));
+const calendarMonth = computed(() => hasMonth.value ? state.month : today.value.slice(0, 7));
+const monthOptions = computed(() => {
+  const options = new Set(months);
+  if (hasMonth.value) options.add(state.month);
+  return [...options].sort().map((k) => ({ value: k, label: fmtMonth(k) }));
+});
 
-// 맨 위 "다음 행사"
-const nextEvent = computed(
-  () =>
-    dated
-      .filter((e) => !isPast(e))
-      .sort((a, b) => utc(a.start) - utc(b.start))[0] ?? null,
-);
+const normalize = (text) => text.toLowerCase().replace(/\s+/g, "")
+  .replaceAll("킨텍스", "kintex").replaceAll("코엑스", "coex")
+  .replaceAll("벡스코", "bexco").replaceAll("엑스코", "exco")
+  .replaceAll("일페", "일러스타페스").replaceAll("서울코믹월드", "서코")
+  .replaceAll("부산코믹월드", "부코").replaceAll("코코페", "코스앤코믹");
+const query = computed(() => normalize(state.q));
 
 // 카테고리·검색어 조건
 const matches = (ev) => {
   if (state.cat !== "all" && !ev.cats.includes(state.cat)) return false;
-  const q = state.q.trim().toLowerCase();
+  const q = query.value;
   if (q) {
     const hay = [ev.title, ev.place, ev.ticket, ev.when, ...(ev.notes ?? [])]
-      .join(" ")
-      .toLowerCase();
+      .filter(Boolean).map(normalize).join(" ");
     if (!hay.includes(q)) return false;
   }
   return true;
 };
 
-// 확정 일정: 걸러서 시작일 순으로 정렬한 뒤 월별로 묶는다
+// 날짜가 있는 일정: 걸러서 시작일 순으로 정렬한 뒤 월별로 묶는다
 const groups = computed(() => {
   if (state.month === "undated") return [];
   const items = dated
@@ -286,6 +289,14 @@ const groups = computed(() => {
     label: fmtMonth(key),
     items: list,
   }));
+});
+
+const nextEvent = computed(() => {
+  if (state.view === "list" && state.month === "undated") return null;
+  const month = state.view === "cal" ? calendarMonth.value : state.month;
+  return dated.filter((e) => !e.estimate && !isPast(e) && matches(e) &&
+    (month === "all" || (e.start.slice(0, 7) <= month && month <= e.end.slice(0, 7))))
+    .sort((a, b) => a.start.localeCompare(b.start))[0];
 });
 
 // 날짜 미정(예상) 일정: 예상 시기 순

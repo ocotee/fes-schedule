@@ -1,6 +1,6 @@
 {
   "meta": {
-    "asOf": "2026.12.20",
+    "asOf": "2026.12.21",
     "notices": [
       "공개된 일정과 주요 미정 행사를 함께 정리했습니다.",
       "‘예상’은 과거 개최 기록을 바탕으로 추정한 참고 일정이며, 공식 발표가 아닙니다.",
@@ -56,13 +56,13 @@
       "price": "사전 예매 25,000원 / 현장 30,000원",
       "link": "https://illustar.net/performance-list/6GQoa9nE",
       "linkLabel": "티켓 예매",
-      "source": "https://illustar.net/performance-list/6GQoa9nE",
-      "checkedAt": "2026-12-20",
+      "source": "https://stage.illustar.net/",
+      "checkedAt": "2026-12-21",
       "notes": [
-        "사전 입장권 판매 중 (12.13~12.24)",
+        "사전 입장권 예매 기간 12.13~12.24",
         "코스프레를 하지 않아도 누구나 참여할 수 있습니다.",
         "게스트 코스플레이어와 교류, 미니 토크쇼, 라운지 DJ, 디저트·드링크, 크리스마스 포토존",
-        "티켓 오픈 및 1차 게스트 라인업 공개, 추가 게스트 예정"
+        "최신 게스트 명단은 행사 공지를 확인해주세요."
       ]
     },
     {
@@ -85,11 +85,23 @@
       "end": "2027-01-10",
       "place": "일산 KINTEX",
       "ticket": "코믹월드 공식 홈페이지",
-      "price": "사전 예매 일반·코스어 입장권 7,000원 / 코스어 패키지 10,000원",
-      "notes": ["회지 테마전", "100% 사전 예매제", "코스프레 시설 이용 시 패키지 구성 확인"],
+      "price": "일반·코스어 10,000원 / 코스어 패키지 15,000원 / 얼리 입장 20,000원",
+      "notes": [
+        "회지 테마전",
+        "100% 사전 예매제",
+        "코스프레 시설 이용 시 패키지 구성 확인",
+        "일요일 사전 할인가 일반·코스어 7,000원 / 패키지 10,000원 / 얼리 입장 14,000원",
+        "토요일 할인 종료. 할인 마감 후에는 잔여분에 한해 정상가로 예매할 수 있어요."
+      ],
       "time": "11:00~17:30 (얼리 입장 10:30)",
       "source": "https://comicw.net/e/341/8",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-21",
+      "link": "https://comicw.net/shop/item.php?it_id=1794361687",
+      "linkLabel": "티켓 예매",
+      "alerts": [
+        { "kind": "할인", "date": "2026-12-14", "time": "18:00", "text": "토요일 입장권 할인 마감" },
+        { "kind": "할인", "date": "2027-01-08", "time": "18:00", "text": "일요일 입장권 할인 마감" }
+      ]
     },
     {
       "id": "12wbmah",
@@ -102,7 +114,16 @@
       "ticket": "티켓링크",
       "price": "1일권 25,000원 (예매 수수료 1,000원 별도)",
       "alerts": [{ "kind": "예매", "date": "2026-12-21", "time": "19:00", "text": "예매 시작" }],
-      "notes": ["ID당 하루 최대 2매", "A·B·C 그룹으로 나눠 순서대로 입장", "코스프레 퍼레이드·성우 토크·동인 부스 등"]
+      "notes": [
+        "일자별 1인 최대 2매. 예매자 본인이 수령하며 동반인도 실물 신분증을 지참해주세요.",
+        "A·B·C 그룹으로 나눠 순서대로 입장",
+        "코스프레 퍼레이드·성우 토크·동인 부스 등",
+        "관람일 전날 17시 취소 마감 / 관람 당일 16시 예매 마감"
+      ],
+      "source": "https://www.ticketlink.co.kr/help/notice/66768",
+      "checkedAt": "2026-12-21",
+      "link": "https://www.ticketlink.co.kr/help/notice/66768",
+      "linkLabel": "티켓링크 예매 안내"
     },
     {
       "id": "0cjov5o",
@@ -111,7 +132,7 @@
       "start": "2027-01-16",
       "end": "2027-01-16",
       "place": "미정",
-      "ticket": "관람 예매: 미정 / 2027 연간입장권 판매 중",
+      "ticket": "관람 예매 미정 / 연간입장권 판매 기한은 위 마감 일정 참고",
       "notes": ["2027 연간입장권 70,000원 — 2027년 코스아레나 9회 행사 입장", "1월 행사부터 무대 신청은 1차로만 진행"],
       "alerts": [
         { "kind": "마감", "date": "2026-12-31", "time": "23:59", "text": "2027 연간입장권 판매 마감" },
@@ -128,7 +149,9 @@
       "place": "수원메쎄 2홀",
       "ticket": "판매 일정 미정",
       "price": "입장료 20,000원",
-      "notes": ["수인·드래곤·크리처 중심 행사", "입장 마감 15:30"]
+      "notes": ["수인·드래곤·크리처 중심 행사", "입장 마감 15:30"],
+      "source": "https://comicw.net/",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "0aw8nsz",
@@ -153,7 +176,8 @@
       "ticket": "NOL 티켓",
       "price": "1일권 187,000원",
       "alerts": [
-        { "kind": "예매", "date": "2026-11-18", "time": "DAY 1 19:00 / DAY 2 20:00", "text": "예매 시작" }
+        { "kind": "예매", "date": "2026-11-18", "time": "19:00", "text": "DAY 1 예매 시작" },
+        { "kind": "예매", "date": "2026-11-18", "time": "20:00", "text": "DAY 2 예매 시작" }
       ],
       "notes": ["애니송 라이브·DJ 공연 / 날짜별 출연진 상이"]
     },
@@ -168,9 +192,13 @@
       "ticket": "온라인 예매(메이크티켓·네이버예약) / 현장 구매",
       "price": "사전 예매 9,000원 / 현장 성인 12,000원 · 청소년 8,000원",
       "source": "https://k-illustrationfair.com/page/51",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-21",
       "alerts": [{ "kind": "마감", "date": "2027-01-26", "text": "사전 예매 마감" }],
-      "notes": ["청소년 요금은 현장 구매 때만, 학생증 등 증빙 필요", "관람 종료 30분 전 입장 마감"]
+      "notes": [
+        "청소년 요금은 현장 구매 때만, 학생증 등 증빙 필요",
+        "관람 종료 30분 전 입장 마감",
+        "입장권은 1일 1인용이며 당일 입장권을 소지하면 재입장할 수 있어요."
+      ]
     },
     {
       "id": "0e0nwvj",
@@ -180,9 +208,17 @@
       "end": "2027-01-30",
       "time": "11:00~16:00",
       "place": "서울 양재 aT센터",
-      "ticket": "동네 홈페이지 (일반 입장권 판매 중)",
-      "price": "10,000원",
-      "notes": ["아마추어 동인 행사"]
+      "ticket": "동네 홈페이지",
+      "price": "일반 10,000원 / 얼리버드 9,000원",
+      "notes": ["아마추어 동인 행사"],
+      "source": "https://dongne.co/events/df2701",
+      "checkedAt": "2026-12-21",
+      "link": "https://dongne.co/admission/2027-01-30",
+      "linkLabel": "티켓 예매",
+      "alerts": [
+        { "kind": "할인", "date": "2026-12-31", "time": "23:59", "text": "얼리버드 마감 (1인 2매, 소진 시 종료)" },
+        { "kind": "마감", "date": "2027-01-30", "time": "15:00", "text": "입장권 판매 마감" }
+      ]
     },
     {
       "id": "0dg9ni0",
@@ -201,12 +237,15 @@
       "start": "2027-01-31",
       "end": "2027-01-31",
       "place": "서울 양재 aT센터",
-      "ticket": "동네 홈페이지 (입장권 판매 중, 1.31까지)",
+      "ticket": "동네 홈페이지",
       "notes": ["소설 원작 장르 온리전"],
       "time": "11:00~16:00",
-      "price": "9,000~10,000원",
+      "price": "일반 10,000원 (얼리버드 매진)",
       "source": "https://dongne.co/events/novel07",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-21",
+      "link": "https://dongne.co/admission/2027-01-31",
+      "linkLabel": "티켓 예매",
+      "alerts": [{ "kind": "마감", "date": "2027-01-31", "time": "15:00", "text": "입장권 판매 마감" }]
     },
     {
       "id": "088qfmq",
@@ -214,10 +253,12 @@
       "cats": ["doujin", "cos"],
       "start": "2027-02-13",
       "end": "2027-02-14",
-      "place": "일산 KINTEX / 세부 홀 미정",
+      "place": "경기도 고양시 일산 / 세부 행사장 확인 필요",
       "ticket": "공식 홈페이지",
       "price": "가격·판매 일정 미정",
-      "notes": ["코스프레·댄스 무대 참가 안내 확인", "코믹월드 342 수원과 일정 중복"]
+      "notes": ["코스프레·댄스 무대 참가 안내 확인", "코믹월드 342 수원과 일정 중복"],
+      "source": "https://illustar.net/",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "0mveug6",
@@ -230,7 +271,10 @@
       "notes": ["100% 사전 예매제", "일러스타 페스 15와 일정 중복"],
       "time": "11:00~16:30 (얼리 입장 10:30)",
       "source": "https://comicw.net/e/342/8",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-21",
+      "link": "https://comicw.net/app/stage/reg1.php",
+      "linkLabel": "무대 신청 안내",
+      "alerts": [{ "kind": "마감", "date": "2027-01-11", "text": "코스프레 무대 참가 신청 마감" }]
     },
     {
       "id": "1msbyvu",
@@ -243,7 +287,11 @@
       "ticket": "티켓링크",
       "price": "R석 165,000원 / S석 143,000원",
       "alerts": [{ "kind": "예매", "date": "2026-12-01", "time": "12:00", "text": "예매 시작" }],
-      "notes": ["ReoNa·이토키 하나 출연"]
+      "notes": ["ReoNa·이토키 하나 출연", "만 7세 이상 / 공연 120분 (인터미션 20분 포함)"],
+      "source": "https://www.ticketlink.co.kr/help/notice/66625",
+      "checkedAt": "2026-12-21",
+      "link": "https://www.ticketlink.co.kr/help/notice/66625",
+      "linkLabel": "티켓링크 예매 안내"
     },
     {
       "id": "1bfhg47",
@@ -295,7 +343,7 @@
       "alerts": [{ "kind": "마감", "date": "2027-02-25", "text": "사전 결제(5,000원) 마감" }],
       "notes": ["만 14세 미만은 보호자 동반, 현장 구매만 가능", "미취학 아동 무료"],
       "source": "https://illustrationkorea.co.kr/exco/visitors/guide/",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "1hphwjc",
@@ -304,7 +352,12 @@
       "start": "2027-02-27",
       "end": "2027-02-28",
       "place": "부산 BEXCO",
-      "ticket": "코믹월드 공식 홈페이지 / 판매 일정 미정"
+      "ticket": "코믹월드 공식 홈페이지 / 판매 일정 미정",
+      "source": "https://comicw.net/",
+      "checkedAt": "2026-12-21",
+      "link": "https://comicw.net/app/stage/reg1.php",
+      "linkLabel": "무대 신청 안내",
+      "alerts": [{ "kind": "마감", "date": "2027-01-25", "text": "코스프레 무대 참가 신청 마감" }]
     },
     {
       "id": "0fcfwqk",
@@ -324,7 +377,9 @@
       "end": "2027-02-28",
       "place": "고양 국제청소년문화센터",
       "ticket": "참가 등록·판매 일정: 미정",
-      "notes": ["퍼리·퍼슈트 중심 행사 / 일반 복장 참가 가능"]
+      "notes": ["퍼리·퍼슈트 중심 행사 / 일반 복장 참가 가능", "애니골입구 정류장에서 유스센터까지 도보 약 7분"],
+      "source": "https://www.furryjoa.com/",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "175cksq",
@@ -337,7 +392,11 @@
       "ticket": "티켓링크",
       "price": "양일권 275,000원 / 우선 입장권 297,000원",
       "alerts": [{ "kind": "예매", "date": "2026-12-08", "text": "예매 시작" }],
-      "notes": ["한국 서비스 계정 등 구매 자격 확인 필요", "코스프레 런웨이 진행"]
+      "notes": ["한국 서비스 계정 등 구매 자격 확인 필요", "코스프레 런웨이 진행", "관람 연령은 만 15세 이상이에요."],
+      "source": "https://www.ticketlink.co.kr/help/notice/66681",
+      "checkedAt": "2026-12-21",
+      "link": "https://www.ticketlink.co.kr/help/notice/66681",
+      "linkLabel": "티켓링크 예매 안내"
     },
     {
       "id": "0niy29c",
@@ -359,7 +418,7 @@
       "ticket": "코믹월드 공식 홈페이지 / 판매 일정 미정",
       "notes": ["밀리터리 테마전"],
       "source": "https://comicw.net/",
-      "checkedAt": "2026-12-20"
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "1azl7v2",
@@ -389,7 +448,9 @@
       "start": "2027-04-23",
       "end": "2027-04-25",
       "place": "수원메쎄",
-      "ticket": "예매처·판매 일정: 미정"
+      "ticket": "예매처·판매 일정: 미정",
+      "source": "https://illustrationkorea.co.kr/suwon/media/notice/?mod=document&pageid=1&uid=219",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "0anbt4e",
@@ -400,7 +461,10 @@
       "time": "11:00~16:00",
       "place": "서울 양재 aT센터",
       "ticket": "동네 홈페이지 / 판매 일정 미정",
-      "price": "10,000원"
+      "price": "10,000원",
+      "source": "https://dongne.co/events/df2704",
+      "checkedAt": "2026-12-21",
+      "alerts": [{ "kind": "마감", "date": "2027-03-07", "text": "동아리 참가 대기 신청 마감" }]
     },
     {
       "title": "코믹월드 345 청주",
@@ -411,7 +475,7 @@
       "ticket": "코믹월드 공식 홈페이지 / 판매 일정 미정",
       "notes": ["공식 홈페이지에 「준비중」으로 올라온 회차"],
       "source": "https://comicw.net/",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-21",
       "id": "v1tleyg"
     },
     {
@@ -422,7 +486,12 @@
       "end": "2027-04-25",
       "place": "서울 양재 aT센터",
       "ticket": "동네 홈페이지 / 판매 일정 미정",
-      "notes": ["버추얼 아이돌 온리전"]
+      "notes": ["버추얼 아이돌 온리전"],
+      "source": "https://dongne.co/events/groups/df270425",
+      "checkedAt": "2026-12-21",
+      "alerts": [{ "kind": "마감", "date": "2027-03-07", "text": "동아리 참가 대기 신청 마감" }],
+      "time": "11:00~16:00",
+      "price": "10,000원"
     },
     {
       "id": "1l8l0nw",
@@ -432,7 +501,12 @@
       "end": "2027-04-25",
       "place": "서울 양재 aT센터",
       "ticket": "동네 홈페이지 / 판매 일정 미정",
-      "notes": ["게임 장르 온리전"]
+      "notes": ["게임 장르 온리전"],
+      "source": "https://dongne.co/events/groups/df270425",
+      "checkedAt": "2026-12-21",
+      "alerts": [{ "kind": "마감", "date": "2027-03-07", "text": "동아리 참가 대기 신청 마감" }],
+      "time": "11:00~16:00",
+      "price": "10,000원"
     },
     {
       "id": "1fklyw3",
@@ -442,7 +516,12 @@
       "end": "2027-04-25",
       "place": "서울 양재 aT센터",
       "ticket": "동네 홈페이지 / 판매 일정 미정",
-      "notes": ["TRPG 관련 동인 행사"]
+      "notes": ["TRPG 관련 동인 행사"],
+      "source": "https://dongne.co/events/groups/df270425",
+      "checkedAt": "2026-12-21",
+      "alerts": [{ "kind": "마감", "date": "2027-03-07", "text": "동아리 참가 대기 신청 마감" }],
+      "time": "11:00~16:00",
+      "price": "10,000원"
     },
     {
       "id": "0rzx95f",
@@ -479,7 +558,9 @@
       "start": "2027-06-04",
       "end": "2027-06-06",
       "place": "서울 양재 aT센터",
-      "ticket": "예매처·판매 일정: 미정"
+      "ticket": "예매처·판매 일정: 미정",
+      "source": "https://illustrationkorea.co.kr/suwon/media/notice/?mod=document&pageid=1&uid=219",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "0qdxcbu",
@@ -515,7 +596,9 @@
       "start": "2027-09-03",
       "end": "2027-09-05",
       "place": "대전 DCC",
-      "ticket": "예매처·판매 일정: 미정"
+      "ticket": "예매처·판매 일정: 미정",
+      "source": "https://illustrationkorea.co.kr/suwon/media/notice/?mod=document&pageid=1&uid=219",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "08c5fsq",
@@ -548,7 +631,9 @@
       "start": "2027-10-29",
       "end": "2027-10-31",
       "place": "송도컨벤시아",
-      "ticket": "예매처·판매 일정: 미정"
+      "ticket": "예매처·판매 일정: 미정",
+      "source": "https://illustrationkorea.co.kr/suwon/media/notice/?mod=document&pageid=1&uid=219",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "0orrous",
@@ -577,7 +662,9 @@
       "start": "2027-12-10",
       "end": "2027-12-12",
       "place": "서울 양재 aT센터",
-      "ticket": "예매처·판매 일정: 미정"
+      "ticket": "예매처·판매 일정: 미정",
+      "source": "https://illustrationkorea.co.kr/suwon/media/notice/?mod=document&pageid=1&uid=219",
+      "checkedAt": "2026-12-21"
     },
     {
       "id": "141m0hp",
@@ -737,10 +824,7 @@
       "when": "개최 여부·날짜 미정 (반복 개최 기록이 부족해 예상 시기 산정 어려움)",
       "place": "미정",
       "ticket": "예매처·판매 일정: 미정",
-      "notes": [
-        "참고: GT Cosplay Fes 2026은 12.19~12.20 용산전자랜드 신관 4층 개최 예정",
-        "2027년도 같은 시기에 열린다고 단정하기 어려움"
-      ]
+      "notes": ["2027년도 같은 시기에 열린다고 단정하기 어려움"]
     },
     {
       "id": "13lhrfc",
@@ -755,7 +839,7 @@
       "ticket": "예매처·판매 일정: 미정",
       "notes": [
         "공식 안내의 ‘짝수달 토요일’ 개최 주기를 기준으로 예상",
-        "이전 일정: 2026.10.10 / 다음 회차는 2026.12.12 개최 예정",
+        "이전 공지 일정 2026.10.10 / 2026.12.12",
         "매번 같은 순서의 토요일인지는 미정"
       ]
     },

@@ -188,7 +188,7 @@ else
         for (const k of Object.keys(a)) if (!ALERT_KEYS.includes(k)) err(w, `모르는 항목 "${k}"`);
         if (!ALERT_KINDS.includes(a.kind)) err(w, `kind 는 ${ALERT_KINDS.join("·")} 중 하나여야 해요: ${a.kind}`);
         if (!isRealDate(a.date ?? "")) err(w, `date 가 올바른 날짜가 아니에요: ${a.date}`);
-        if (a.time !== undefined && blank(a.time)) err(w, "time 은 비어 있지 않은 글자여야 해요");
+        if (a.time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(a.time)) err(w, "time 은 HH:mm 형식이어야 해요");
         if (blank(a.text)) err(w, "text 가 없어요");
       });
       for (let j = 1; j < ev.alerts.length; j++)

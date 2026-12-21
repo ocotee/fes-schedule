@@ -2,7 +2,7 @@
 // 행사 한 건을 티켓 모양 카드로 그린다.
 import { computed } from 'vue'
 import { catById, catVar } from '../config'
-import { parts, wd, fmtDate, daysUntil, isPast } from '../dateUtil'
+import { parts, wd, fmtDate, daysUntil, isPast, alertPassed } from '../dateUtil'
 import { shareEvent, copyEventLink } from '../share'
 
 const props = defineProps({
@@ -30,6 +30,7 @@ const stamp = computed(() => {
 const dday = computed(() => {
   const ev = props.ev
   if (ev.undated) return { text: '날짜 미정', cls: '' }
+  if (ev.estimate) return { text: '예상 일정', cls: 'est' }
   if (past.value) return { text: '종료', cls: '' }
   const diff = daysUntil(ev.start)
   if (diff <= 0) return { text: '진행 중', cls: 'live' }
@@ -40,13 +41,13 @@ const dday = computed(() => {
 const alerts = computed(() =>
   (props.ev.alerts ?? []).map((a) => {
     const diff = daysUntil(a.date)
-    const done = diff < 0
+    const done = alertPassed(a)
     return {
       kind: a.kind,
       text: a.text,
       done,
       when: fmtDate(a.date) + (a.time ? ` ${a.time}` : ''),
-      tail: done ? (a.kind === '예매' ? '오픈됨' : '지남') : diff === 0 ? '오늘' : `D-${diff}`,
+      tail: done ? (a.kind === '예매' ? '오픈됨' : '마감됨') : diff === 0 ? '오늘' : `D-${diff}`,
     }
   }),
 )
@@ -88,10 +89,10 @@ const rows = computed(() => {
         <span v-for="id in ev.cats" :key="id" class="tag" :style="{ '--tc': catVar(id) }">
           {{ catById(id).label }}
         </span>
-        <span v-if="ev.estimate" class="tag est">예상</span>
+        <span v-if="ev.estimate && ev.undated" class="tag est">예상</span>
       </div>
 
-      <div v-for="a in alerts" :key="a.kind + a.when" class="alert" :class="{ done: a.done }">
+      <div v-for="a in alerts" :key="a.kind + a.when + a.text" class="alert" :class="{ done: a.done }">
         <b>{{ a.kind }}</b>{{ a.when }} {{ a.text }} · <span class="d">{{ a.tail }}</span>
       </div>
 
@@ -106,7 +107,11 @@ const rows = computed(() => {
         <li v-for="n in ev.notes" :key="n">{{ n }}</li>
       </ul>
 
+      <small class="checked">{{ ev.checkedAt ? '최종 확인 ' + ev.checkedAt.replace(/-/g, '.') : '확인일 미기록' }}</small>
       <div class="actions">
+        <a v-if="ev.source && ev.source !== ev.link" class="link" :href="ev.source" :aria-label="ev.title + ' 공식 안내'" target="_blank" rel="noopener noreferrer">
+          공식 안내 ↗
+        </a>
         <a v-if="ev.link" class="link" :href="ev.link" target="_blank" rel="noopener noreferrer">
           {{ ev.linkLabel || '자세히 보기' }} ↗
         </a>
@@ -223,7 +228,7 @@ const rows = computed(() => {
   color: var(--tc);
   background: color-mix(in srgb, var(--tc) 13%, transparent);
 }
-.tag.est {
+.dday.est, .tag.est {
   color: var(--muted);
   background: transparent;
   border: 1px dashed var(--muted);
@@ -296,6 +301,7 @@ const rows = computed(() => {
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 8px;
 }
+.checked { display: block; margin-top: 8px; color: var(--muted); }
 .actions {
   display: flex;
   flex-wrap: wrap;

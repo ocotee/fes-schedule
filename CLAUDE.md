@@ -47,8 +47,8 @@ curl -s https://ocotee.github.io/fes-schedule/ | grep -o 'app\.[a-f0-9]*\.js'   
 - 새 행사에는 고유 `"id"` 를 반드시 붙인다 (소문자·숫자 7자, `npm run check:fix` 가 붙여 준다). 공유 링크가 이 id 를 쓰므로 한 번 붙인 id 는 날짜·제목이 바뀌어도 바꾸지 않는다.
 - 데이터를 고치면 `meta.asOf` 를 그날 날짜(`YYYY.MM.DD`)로 바꾼다.
 - 확정 행사는 `start`/`end`, 날짜 미정 행사는 `undated: true` + `sort`/`stamp`/`when`.
-- 예매 일정은 `alerts: [{ kind: "예매"|"마감"|"할인", date, time?, text }]`, 날짜순으로.
-- 공식 출처와 대조했으면 `source`(https 주소)와 `checkedAt`(`YYYY-MM-DD`)을 적는다. 화면에는 아직 안 나온다.
+- 예매 일정은 `alerts: [{ kind: "예매"|"마감"|"할인", date, time?, text }]`, 날짜순으로. `time` 은 `HH:mm` 만 (그 시각이 지나야 「지남」 표시). 시각이 둘이면 항목을 나눈다.
+- 공식 출처와 대조했으면 `source`(https 주소)와 `checkedAt`(`YYYY-MM-DD`)을 적는다. 카드에 「최종 확인 날짜」와 「공식 안내」 링크로 나온다 (없으면 「확인일 미기록」).
 - 검사기가 모르는 항목 이름은 오류로 막는다. 새 항목이 필요하면 `scripts/check-events.js` 의 `EVENT_KEYS` 에도 추가한다.
 - 공식 출처로 확인된 정보만 넣는다. 나무위키·블로그만 근거인 정보는 넣지 말고 사용자에게 "확인 필요"로 알린다.
 - 개인 메모는 `events.json` 에 넣지 않는다 (사이트에 그대로 공개된다). 루트의 `memos.local.json`(git 무시)에 둔다.

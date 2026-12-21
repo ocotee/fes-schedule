@@ -1,3 +1,5 @@
+import { computed, ref } from 'vue'
+
 // 날짜 도우미: 모두 'YYYY-MM-DD' 문자열을 UTC 기준 숫자로 바꿔 계산한다.
 // Date 를 그대로 쓰면 시간대 때문에 하루씩 어긋나는 경우가 있어서 이렇게 통일했다.
 
@@ -27,12 +29,15 @@ export const fmtDate = (s) => {
 // '2027-01' -> '2027년 1월'
 export const fmtMonth = (k) => `${k.slice(0, 4)}년 ${Number(k.slice(5))}월`
 
-// 한국 시간 기준 오늘 날짜
-export const kstToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date())
-export const today = kstToday()
+// 한국 표준시 기준으로 분이 바뀔 때만 화면을 갱신한다.
+const kstMinute = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 16)
+const now = ref(kstMinute())
+export const refreshClock = () => { now.value = kstMinute() }
+export const today = computed(() => now.value.slice(0, 10))
+export const daysUntil = (s) => Math.round((utc(s) - utc(today.value)) / DAY)
+export const isPast = (ev) => !ev.undated && ev.end < today.value
 
-// 오늘부터 해당 날짜까지 남은 일수 (지났으면 음수)
-export const daysUntil = (s) => Math.round((utc(s) - utc(today)) / DAY)
-
-// 이미 끝난 행사인지 (날짜 미정 행사는 해당 없음)
-export const isPast = (ev) => !ev.undated && utc(ev.end) < utc(today)
+// 시각이 발표되지 않은 일정은 당일 내내 '오늘'로 표시한다.
+export const alertPassed = (a) => a.time
+  ? now.value >= a.date + 'T' + a.time
+  : today.value > a.date

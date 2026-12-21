@@ -1,13 +1,15 @@
 <script setup>
 // 월간 캘린더: 날짜를 누르면 그날 열리는 행사를 아래에 카드로 보여 준다.
 // 좁은 화면(휴대폰)에서는 칸에 색 점만, 넓은 화면에서는 행사 이름 막대를 그린다.
-import { computed, nextTick, ref } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import EventCard from "@/components/EventCard.vue";
 import { catVar } from "@/config";
 import { parts, wd, today, pad, fmtMonth } from "@/dateUtil";
 
+const emit = defineEmits(["month"])
 const props = defineProps({
-  events: { type: Array, required: true }, // 날짜가 확정된 행사만 (검색·카테고리 조건 적용 후)
+  initialMonth: { type: String, required: true },
+  events: { type: Array, required: true }, // 날짜가 있는 행사만 (검색·카테고리 조건 적용 후)
 });
 
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
@@ -16,8 +18,8 @@ const MAX_IN_CELL = 3;
 const ymd = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
 
 // 보고 있는 달 { y, m } 과 고른 날짜 'YYYY-MM-DD'
-const view = ref({ y: parts(today).y, m: parts(today).m });
-const selected = ref(today);
+const view = ref(parts(props.initialMonth + "-01"));
+const selected = ref(today.value);
 
 const monthKey = computed(() => `${view.value.y}-${pad(view.value.m)}`);
 const monthLabel = computed(() => fmtMonth(monthKey.value));
@@ -46,8 +48,8 @@ const weeks = computed(() => {
       d: dt.getUTCDate(),
       dow: dt.getUTCDay(),
       inMonth: dt.getUTCMonth() + 1 === m,
-      isToday: day === today,
-      isPast: day < today,
+      isToday: day === today.value,
+      isPast: day < today.value,
       list,
       shown: list.slice(0, MAX_IN_CELL).map((ev) => ({
         ev,
@@ -69,7 +71,7 @@ const monthCount = computed(
 
 // 달을 옮기면, 오늘이 그 달이면 오늘을, 아니면 첫 행사 날(없으면 1일)을 고른다
 const pickDefault = () => {
-  if (today.slice(0, 7) === monthKey.value) return (selected.value = today);
+  if (today.value.slice(0, 7) === monthKey.value) return (selected.value = today.value);
   const { y, m } = view.value;
   const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
   for (let d = 1; d <= last; d++) {
@@ -79,14 +81,20 @@ const pickDefault = () => {
   selected.value = ymd(y, m, 1);
 };
 
+pickDefault();
+watch(monthKey, (month) => emit("month", month));
+watch(today, (day, old) => {
+  if (selected.value === old) goToday();
+});
+
 const go = (delta) => {
   const dt = new Date(Date.UTC(view.value.y, view.value.m - 1 + delta, 1));
   view.value = { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1 };
   pickDefault();
 };
 const goToday = () => {
-  view.value = { y: parts(today).y, m: parts(today).m };
-  selected.value = today;
+  view.value = { y: parts(today.value).y, m: parts(today.value).m };
+  selected.value = today.value;
 };
 
 const pick = (cell) => {
@@ -180,7 +188,7 @@ const onTouchEnd = (e) => {
               class="ebar"
               :class="{ start: s.isStart, end: s.isEnd }"
               :style="{ '--cat': s.color }"
-              >{{ s.isStart ? s.ev.title : "" }}</span
+              >{{ s.isStart ? (s.ev.estimate ? "[예상] " : "") + s.ev.title : "" }}</span
             >
             <span v-if="c.more" class="more">+{{ c.more }}개</span>
           </span>
